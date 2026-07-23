@@ -1,0 +1,8 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+/* Importar Bootstrap Icons descomentar para usar CDN*/
+/* @import 'bootstrap-icons/font/bootstrap-icons.css'; */
+
+/* El resto de tu código de Bootstrap o estilos globales... */
+
+/* Tailwind esta instalado, pero no se importa en este bundle.
+   Si lo activas de nuevo con @import 'tailwindcss', restaura aqui @source/@theme. */

@@ -1,0 +1,350 @@
+@import './root.css';
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gerdis-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: var(--gerdis-navy);
+}
+
+/* ---------- Wrapper de marca ---------- */
+.brand-wrap {
+    width: 100%;
+    max-width: 960px;
+}
+
+.gerdis-header {
+    position: relative;
+    z-index: 1;
+    padding: 3.25rem 0 1.5rem;
+    text-align: center;
+}
+
+.gerdis-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--gerdis-accent);
+    color: var(--gerdis-navy);
+    border: 1px solid rgba(4, 50, 77, 0.12);
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+}
+
+.gerdis-title {
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+    color: var(--gerdis-navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.gerdis-title span {
+    color: var(--gerdis-green);
+}
+
+.gerdis-subtitle {
+    color: var(--gerdis-secondary);
+    font-size: 0.95rem;
+}
+
+
+.font-display {
+    font-family: 'Sora', sans-serif;
+}
+
+
+/* ---------- Tarjeta principal ---------- */
+.auth-card {
+    max-width: 440px;
+    margin: 0 auto;
+    background: linear-gradient(165deg, var(--gerdis-navy) 0%, var(--gerdis-navy-2) 55%, #052538 100%);
+    border-radius: 22px;
+    color: #eaf3ef;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 30px 60px -20px rgba(4, 50, 77, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Textura de "seguridad": trama de líneas finas, como un sello institucional */
+.auth-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 26px);
+    pointer-events: none;
+}
+
+.auth-card::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -140px;
+    top: -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(57, 169, 0, 0.35) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.auth-card-inner {
+    position: relative;
+    z-index: 1;
+    padding: 40px 38px 34px;
+}
+
+.auth-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(57, 169, 0, 0.16);
+    border: 1px solid rgba(57, 169, 0, 0.4);
+    color: #8fe86b;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.auth-eyebrow i {
+    font-size: 0.85rem;
+}
+
+.auth-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.65rem;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.auth-card .subtitle {
+    font-size: 0.88rem;
+    color: #a9c2cf;
+    margin-bottom: 30px;
+}
+
+/* ---------- Inputs con floating labels ---------- */
+.input-icon-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-icon-group .form-floating {
+    position: relative;
+}
+
+.input-icon-group .form-control {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    color: #f4faf6;
+    padding-left: 48px;
+    height: 58px;
+    font-size: 0.95rem;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.input-icon-group .form-control::placeholder {
+    color: transparent;
+}
+
+.input-icon-group label {
+    left: 48px;
+    color: #9fb8c5;
+    font-size: 0.9rem;
+}
+
+.input-icon-group .form-control:focus {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--gerdis-green);
+    box-shadow: 0 0 0 4px rgba(57, 169, 0, 0.22);
+    color: #ffffff;
+}
+
+.input-icon-group .form-control:focus~label,
+.input-icon-group .form-control:not(:placeholder-shown)~label {
+    color: #8fe86b;
+    transform: scale(.8) translateY(-0.6rem) translateX(0.15rem);
+}
+
+.input-icon-group .field-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7fb7c9;
+    font-size: 1.05rem;
+    z-index: 5;
+    pointer-events: none;
+    transition: color .25s ease;
+}
+
+.input-icon-group .form-control:focus~.field-icon {
+    color: var(--gerdis-green);
+}
+
+.toggle-pw {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #7fb7c9;
+    z-index: 5;
+    padding: 4px;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.toggle-pw:hover {
+    color: #8fe86b;
+}
+
+/* ---------- Opciones extra ---------- */
+.extra-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    font-size: 0.84rem;
+}
+
+.extra-row .form-check-input {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.extra-row .form-check-input:checked {
+    background-color: var(--gerdis-green);
+    border-color: var(--gerdis-green);
+}
+
+.extra-row .form-check-label {
+    color: #c3d6de;
+}
+
+.extra-row a {
+    color: #8fe86b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.extra-row a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Botones ---------- */
+.btn-group-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-acceder {
+    flex: 1.4;
+    background: linear-gradient(135deg, var(--gerdis-green), var(--gerdis-green-dark));
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 24px -8px rgba(57, 169, 0, 0.6);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-acceder:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -8px rgba(57, 169, 0, 0.75);
+    filter: brightness(1.04);
+    color: #ffffff;
+}
+
+.btn-acceder:active {
+    transform: translateY(0);
+}
+
+.btn-volver {
+    flex: 1;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: #cfe3ea;
+    font-weight: 500;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    transition: all .2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-volver:hover {
+    background: rgba(126, 152, 111, 0.18);
+    border-color: var(--gerdis-sage);
+    color: #ffffff;
+}
+
+/* ---------- Footer de seguridad ---------- */
+.security-footer {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: #8ba9b6;
+}
+
+.security-footer i {
+    color: var(--gerdis-green);
+}
+
+.footnote {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.78rem;
+    color: var(--gerdis-sage);
+}
+
+@media (max-width: 480px) {
+    .auth-card-inner {
+        padding: 32px 22px 28px;
+    }
+
+    .brand-text h1 {
+        font-size: 1.4rem;
+    }
+}

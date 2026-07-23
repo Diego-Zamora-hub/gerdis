@@ -1,0 +1,391 @@
+@import './root.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--gerdis-bg);
+  font-family: 'Figtree', sans-serif;
+  color: var(--gerdis-navy);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  margin: 0;
+  user-select: none;
+}
+
+/* textura de fondo sutil tipo blueprint / red institucional */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(4, 50, 77, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.font-display {
+  font-family: 'Sora', sans-serif;
+}
+
+.font-mono {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', 'Roboto Mono', monospace;
+}
+
+/* ---------- Contenedor nativo ---------- */
+.gerdis-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ---------- Header principal ---------- */
+.gerdis-header {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 0 3rem;
+  text-align: center;
+}
+
+.gerdis-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--gerdis-accent);
+  color: var(--gerdis-navy);
+  border: 1px solid rgba(4, 50, 77, 0.12);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.gerdis-title {
+  font-weight: 800;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  color: var(--gerdis-navy);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+
+.gerdis-title span {
+  color: var(--gerdis-green);
+}
+
+.gerdis-subtitle {
+  color: var(--gerdis-descripcion);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---------- Sección y grid de tarjetas ---------- */
+.access-section {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 5rem;
+}
+
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 920px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.access-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 2.75rem 2rem 2.25rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(4, 50, 77, 0.07);
+  box-shadow: 0 10px 30px -12px rgba(4, 50, 77, 0.12);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.access-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--card-accent-a), var(--card-accent-b));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+}
+
+.access-card:hover,
+.access-card:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px -18px rgba(4, 50, 77, 0.28);
+  border-color: transparent;
+  outline: none;
+}
+
+.access-card:hover::before,
+.access-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.card-portero {
+  --card-accent-a: #39a900;
+  --card-accent-b: #7e986f;
+}
+
+.card-admin {
+  --card-accent-a: #04324d;
+  --card-accent-b: #0a4a6e;
+}
+
+.access-card-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex: 1 0 auto;
+}
+
+.access-icon-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.75rem;
+  font-size: 2.6rem;
+  color: #fff;
+  transition: transform .35s ease;
+}
+
+.access-card:hover .access-icon-wrap {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.card-portero .access-icon-wrap {
+  background: linear-gradient(145deg, var(--gerdis-green), #2c8300);
+  box-shadow: 0 12px 24px -8px rgba(57, 169, 0, 0.45);
+}
+
+.card-admin .access-icon-wrap {
+  background: linear-gradient(145deg, var(--gerdis-navy), #0a4a6e);
+  box-shadow: 0 12px 24px -8px rgba(4, 50, 77, 0.45);
+}
+
+.access-role-label {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gerdis-secondary);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.access-title {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 1.6rem;
+  color: var(--gerdis-navy);
+  margin: 0 0 0.6rem;
+}
+
+.access-desc {
+  color: #5b6b63;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+}
+
+.access-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--gerdis-navy);
+}
+
+.card-portero .access-cta {
+  color: var(--gerdis-green-dark);
+}
+
+.card-admin .access-cta {
+  color: var(--gerdis-navy);
+}
+
+.access-cta i {
+  transition: transform .3s ease;
+}
+
+.access-card:hover .access-cta i {
+  transform: translateX(5px);
+}
+
+/* ---------- Badges de teclado ---------- */
+.access-card>.kbd-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.kbd-badge-success {
+  background-color: var(--gerdis-green);
+}
+
+.kbd-badge-primary {
+  background-color: var(--gerdis-navy);
+}
+
+/* DRIVER.JS */
+
+.driver-popover {
+  border-radius: 18px !important;
+  box-shadow: 0 20px 45px rgba(4, 50, 77, .25) !important;
+  font-family: 'Figtree', sans-serif;
+}
+
+.driver-popover-title {
+  color: #04324d !important;
+  font-size: 1.2rem;
+}
+
+.driver-popover-description {
+  color: #5b6b63 !important;
+  line-height: 1.7;
+  font-size: .95rem;
+}
+
+.driver-popover-progress-text {
+  color: #7e986f !important;
+}
+
+.driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #39a900 !important;
+}
+
+.driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #39a900 !important;
+}
+
+.driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #39a900 !important;
+}
+
+.driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #39a900 !important;
+}
+
+.driver-popover-next-btn,
+.driver-popover-prev-btn {
+  background-color: #39a900 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  text-shadow: none !important;
+  padding: .55rem 1rem !important;
+  font-weight: 600;
+}
+
+.driver-popover-prev-btn {
+  background: #04324d !important;
+}
+
+/* BOTÓN DE AYUDA */
+.help-tour-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #39a900;
+  color: white;
+  font-size: 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+  transition: .25s;
+  z-index: 999;
+}
+
+.help-tour-btn:hover {
+  transform: scale(1.08);
+  background: #2c8300;
+}
+
+@media (max-width: 767.98px) {
+  .gerdis-header {
+    padding: 2.5rem 0 1.75rem;
+  }
+
+  .access-section {
+    padding-bottom: 2.5rem;
+  }
+
+  .access-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 1.25rem;
+  }
+
+  .access-card {
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .access-icon-wrap {
+    width: 68px;
+    height: 68px;
+    font-size: 1.9rem;
+    margin-bottom: 1.1rem;
+    border-radius: 16px;
+  }
+
+  .access-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .access-desc {
+    font-size: 0.87rem;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+  }
+
+  .access-role-label {
+    font-size: 0.65rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .access-card>.kbd-badge {
+    margin-top: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.7rem;
+  }
+}

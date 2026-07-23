@@ -1,0 +1,13 @@
+:root {
+    --gerdis-green: #39a900;
+    --gerdis-green-dark: #2c8300;
+    --gerdis-secondary: #7e986f;
+    --gerdis-descripcion: var(--gerdis-navy-soft);
+    --gerdis-accent: #f6edd9;
+    --gerdis-bg: #f5fbf0;
+    --gerdis-navy: #04324d;
+    --gerdis-navy-soft: #0a4a6e;
+    --gerdis-sage: #7e986f;
+    --gerdis-sand: #f6edd9;
+    --gerdis-navy-2: #062f47;
+}
