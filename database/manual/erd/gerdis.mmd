@@ -1,0 +1,185 @@
+%% GERDIS - Modelo entidad-relacion de dominio y soporte
+%% Motor: MySQL 8.4 | Charset: utf8mb4 | Collation: utf8mb4_0900_ai_ci
+%% Las marcas de tiempo se almacenan en UTC.
+erDiagram
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        varchar password_hash
+        enum role "ADMINISTRADOR | VIGILANTE"
+        boolean active
+        boolean must_change_password
+        tinyint failed_login_attempts
+        datetime locked_until
+        timestamp last_login_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    APPRENTICES {
+        bigint id PK
+        varchar document UK
+        varchar first_name
+        varchar last_name
+        varchar ficha
+        varchar program
+        varchar phone
+        varchar email
+        boolean active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    DEVICES {
+        bigint id PK
+        varchar serial UK
+        varchar barcode UK "GD-<serial>"
+        varchar brand
+        varchar model
+        varchar color
+        bigint owner_apprentice_id FK
+        boolean active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    GATES {
+        bigint id PK
+        varchar name UK
+        varchar description
+        boolean active
+        smallint sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    OPERATING_CALENDAR {
+        bigint id PK
+        tinyint weekday UK "1=lunes ... 7=domingo"
+        boolean is_operating
+        time opens_at
+        time closes_at
+        varchar timezone
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    NON_OPERATING_DAYS {
+        bigint id PK
+        date calendar_date UK
+        varchar reason
+        bigint created_by FK
+        timestamp created_at
+    }
+
+    MOVEMENTS {
+        bigint id PK
+        bigint device_id FK
+        varchar device_serial "copia historica"
+        varchar device_brand "copia historica"
+        varchar device_model "copia historica"
+        varchar device_color "copia historica"
+        bigint apprentice_id FK
+        varchar apprentice_document "copia historica"
+        varchar apprentice_name "copia historica"
+        bigint guard_id FK
+        enum type "ENTRADA | SALIDA"
+        datetime occurred_at "UTC generado por el servidor"
+        bigint gate_id FK
+        varchar gate "copia historica"
+        varchar photo_path "ruta privada"
+        enum anomaly_flag
+        text observations
+        bigint closes_movement_id FK "ENTRADA que cierra"
+        timestamp created_at
+    }
+
+    MOVEMENT_CORRECTIONS {
+        bigint id PK
+        bigint movement_id FK
+        bigint user_id FK
+        varchar field
+        text old_value
+        text new_value
+        varchar reason
+        timestamp created_at
+    }
+
+    ANOMALY_REVIEWS {
+        bigint id PK
+        bigint movement_id FK
+        bigint user_id FK
+        varchar notes
+        timestamp created_at
+    }
+
+    AUDIT_LOGS {
+        bigint id PK
+        bigint user_id FK "NULL = Sistema"
+        varchar action
+        varchar entity
+        bigint entity_id
+        json old_values
+        json new_values
+        varchar ip
+        varchar user_agent
+        timestamp created_at
+    }
+
+    LABEL_PRINTS {
+        bigint id PK
+        bigint device_id FK
+        bigint user_id FK
+        enum reason "INICIAL | PERDIDA | DETERIORO | CAMBIO"
+        timestamp created_at
+    }
+
+    SHIFT_CLOSURES {
+        bigint id PK
+        date business_date UK
+        datetime closed_at "UTC generado por el servidor"
+        bigint closed_by FK "NULL = Sistema"
+        int pending_count
+        enum closure_type "AUTOMATICO | MANUAL"
+        varchar reason "obligatorio en MANUAL"
+        text notes
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SHIFT_CLOSURE_MOVEMENTS {
+        bigint shift_closure_id PK,FK
+        bigint movement_id PK,FK
+        timestamp created_at
+    }
+
+    PENDING_STAY_REVIEWS {
+        bigint id PK
+        bigint shift_closure_id FK
+        bigint movement_id FK
+        bigint user_id FK
+        varchar notes
+        timestamp created_at
+    }
+
+    APPRENTICES ||--o{ DEVICES : "es propietario"
+    APPRENTICES ||--o{ MOVEMENTS : "registra"
+    DEVICES ||--o{ MOVEMENTS : "se mueve"
+    DEVICES ||--o{ LABEL_PRINTS : "se etiqueta"
+    USERS ||--o{ MOVEMENTS : "vigila"
+    USERS ||--o{ MOVEMENT_CORRECTIONS : "corrige"
+    USERS ||--o{ ANOMALY_REVIEWS : "revisa"
+    USERS ||--o{ AUDIT_LOGS : "genera"
+    USERS ||--o{ LABEL_PRINTS : "imprime"
+    USERS ||--o{ SHIFT_CLOSURES : "cierra"
+    USERS ||--o{ PENDING_STAY_REVIEWS : "revisa"
+    USERS ||--o{ NON_OPERATING_DAYS : "registra"
+    GATES ||--o{ MOVEMENTS : "ubica"
+    MOVEMENTS ||--o{ MOVEMENT_CORRECTIONS : "tiene"
+    MOVEMENTS ||--o{ ANOMALY_REVIEWS : "tiene"
+    MOVEMENTS ||--o| MOVEMENTS : "cierra"
+    SHIFT_CLOSURES ||--o{ SHIFT_CLOSURE_MOVEMENTS : "incluye"
+    MOVEMENTS ||--o{ SHIFT_CLOSURE_MOVEMENTS : "queda pendiente"
+    SHIFT_CLOSURES ||--o{ PENDING_STAY_REVIEWS : "revisa"
+    MOVEMENTS ||--o{ PENDING_STAY_REVIEWS : "revisada"

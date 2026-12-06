@@ -1,0 +1,68 @@
+%% GERDIS - Tablas de infraestructura de Laravel
+%% No contienen datos de dominio ni claves foraneas hacia el dominio.
+erDiagram
+    SESSIONS {
+        varchar id PK
+        bigint user_id "sin FK"
+        varchar ip_address
+        text user_agent
+        longtext payload
+        int last_activity
+    }
+
+    CACHE {
+        varchar key PK
+        mediumtext value
+        bigint expiration
+    }
+
+    CACHE_LOCKS {
+        varchar key PK
+        varchar owner
+        bigint expiration
+    }
+
+    JOBS {
+        bigint id PK
+        varchar queue
+        longtext payload
+        smallint attempts
+        int reserved_at
+        int available_at
+        int created_at
+    }
+
+    JOB_BATCHES {
+        varchar id PK
+        varchar name
+        int total_jobs
+        int pending_jobs
+        int failed_jobs
+        longtext failed_job_ids
+        mediumtext options
+        int cancelled_at
+        int created_at
+        int finished_at
+    }
+
+    FAILED_JOBS {
+        bigint id PK
+        varchar uuid UK
+        varchar connection
+        varchar queue
+        longtext payload
+        longtext exception
+        timestamp failed_at
+    }
+
+    PASSWORD_RESET_TOKENS {
+        varchar email PK
+        varchar token
+        timestamp created_at
+    }
+
+    MIGRATIONS {
+        int id PK
+        varchar migration UK
+        int batch
+    }
